@@ -1,0 +1,31 @@
+table,comparison,Problem size,Performance measure,Lower bound,Upper bound,p-Value,Description
+Table 8,MOWFA vs. MOICA,Small,ATO,-0.01,0.15,0.10,H0 is not rejected.
+Table 8,MOWFA vs. MOICA,Small,ATA,-0.20,13.13,0.057,H0 is not rejected.
+Table 8,MOWFA vs. MOICA,Small,ER,-0.28,-0.08,7.03e-004,H0 is rejected.
+Table 8,MOWFA vs. MOICA,Small,SM,-5.55,-1.51,0.0013,H0 is rejected.
+Table 8,MOWFA vs. MOICA,Small,MS,0.12,0.29,2.22e-005,H0 is rejected.
+Table 8,MOWFA vs. MOICA,Medium,ATO,0.003,0.45,0.04,H0 is rejected.
+Table 8,MOWFA vs. MOICA,Medium,ATA,-18.96,32.32,0.59,H0 is not rejected.
+Table 8,MOWFA vs. MOICA,Medium,ER,-0.39,-0.18,3.85e-006,H0 is rejected.
+Table 8,MOWFA vs. MOICA,Medium,SM,-7.76,-2.77,1.74e-004,H0 is rejected.
+Table 8,MOWFA vs. MOICA,Medium,MS,0.14,0.34,3.69e-005,H0 is rejected.
+Table 8,MOWFA vs. MOICA,Large,ATO,-0.03,0.87,0.07,H0 is not rejected.
+Table 8,MOWFA vs. MOICA,Large,ATA,-42.46,58.09,0.75,H0 is not rejected.
+Table 8,MOWFA vs. MOICA,Large,ER,-0.41,-0.24,8.12e-009,H0 is rejected.
+Table 8,MOWFA vs. MOICA,Large,SM,-7.30,-4.59,9.81e-010,H0 is rejected.
+Table 8,MOWFA vs. MOICA,Large,MS,0.19,0.35,2.70e-007,H0 is rejected.
+Table 9,MOWFA vs. MOSA,Small,ATO,0.05,0.23,0.001,H0 is rejected.
+Table 9,MOWFA vs. MOSA,Small,ATA,3.30,16.30,0.004,H0 is rejected.
+Table 9,MOWFA vs. MOSA,Small,ER,-0.46,-0.25,1.023e-007,H0 is rejected.
+Table 9,MOWFA vs. MOSA,Small,SM,-5.14,-1.20,0.0026,H0 is rejected.
+Table 9,MOWFA vs. MOSA,Small,MS,0.23,0.41,2.78e-008,H0 is rejected.
+Table 9,MOWFA vs. MOSA,Medium,ATO,0.15,0.61,0.00,H0 is rejected.
+Table 9,MOWFA vs. MOSA,Medium,ATA,-14.20,36.66,0.37,H0 is not rejected.
+Table 9,MOWFA vs. MOSA,Medium,ER,-0.61,-0.41,6.62e-011,H0 is rejected.
+Table 9,MOWFA vs. MOSA,Medium,SM,-4.57,0.56,0.12,H0 is not rejected.
+Table 9,MOWFA vs. MOSA,Medium,MS,0.26,0.47,5.52e-008,H0 is rejected.
+Table 9,MOWFA vs. MOSA,Large,ATO,0.33,1.22,0.00,H0 is rejected.
+Table 9,MOWFA vs. MOSA,Large,ATA,-37.83,62.38,0.61,H0 is not rejected.
+Table 9,MOWFA vs. MOSA,Large,ER,-0.62,-0.44,6.86e-013,H0 is rejected.
+Table 9,MOWFA vs. MOSA,Large,SM,-5.10,-2.57,9.94e-007,H0 is rejected.
+Table 9,MOWFA vs. MOSA,Large,MS,0.31,0.48,1.49e-010,H0 is rejected.
