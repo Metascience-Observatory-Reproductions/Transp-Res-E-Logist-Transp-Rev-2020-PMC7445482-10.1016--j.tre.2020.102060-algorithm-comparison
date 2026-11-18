@@ -54,12 +54,44 @@ In a fresh MATLAB session, this reproduces every per-problem cell of Tables 5–
 ```matlab
 rng('default')                    % MATLAB's startup state: Mersenne Twister, seed 5489
 R  = rand(15, 53);                % one column of 15 draws per block, one row per problem
-r2 = @(x) round(x*100)/100;
+r2 = @(x) round(x*100)/100;       % printed precision: two decimals
+% Columns of each table: ER MOWFA, ER MOICA, ER MOSA, SM MOWFA, SM MOICA, SM MOSA, MS MOWFA, MS MOICA, MS MOSA
+T5 = zeros(15, 9); T6 = zeros(15, 9); T7 = zeros(15, 9);
+
 % Table 5 (problems 1-15)
-ER = 0.4*R(:,1);    ER(:,2) = ER(:,1) + 0.1 + 0.15*R(:,5);   ER(:,3) = ER(:,2) + 0.1 + 0.15*R(:,6);
-SM = 1 + 9*R(:,7);  SM(:,2) = r2(SM(:,1)) + 2 + 3*R(:,8);    SM(:,3) = r2(SM(:,1)) + 2 + 3*R(:,10);
-MS = 0.6 + 0.4*R(:,11); MS(:,2) = MS(:,1) - 0.15 - 0.1*R(:,14); MS(:,3) = MS(:,1) - 0.3 - 0.05*R(:,17);
-% Tables 6 and 7 follow the same pattern from columns 18-29 and 32-53 (see replay.m)
+T5(:,1) = 0.4*R(:,1);                           % ER of the MOWFA
+T5(:,2) = T5(:,1) + (0.1 + 0.15*R(:,5));        % ER of the MOICA
+T5(:,3) = T5(:,2) + (0.1 + 0.15*R(:,6));        % ER of the MOSA
+T5(:,4) = 1 + 9*R(:,7);                         % SM of the MOWFA
+T5(:,5) = r2(T5(:,4)) + (2 + 3*R(:,8));         % SM of the MOICA
+T5(:,6) = r2(T5(:,4)) + (2 + 3*R(:,10));        % SM of the MOSA
+T5(:,7) = 0.6 + 0.4*R(:,11);                    % MS of the MOWFA
+T5(:,8) = T5(:,7) - (0.15 + 0.1*R(:,14));       % MS of the MOICA
+T5(:,9) = T5(:,7) - (0.3 + 0.05*R(:,17));       % MS of the MOSA
+
+% Table 6 (problems 16-30)
+T6(:,2) = r2(0.2 + 0.5*R(:,18)) + r2(0.05*R(:,19));   % ER of the MOICA
+T6(:,3) = T6(:,2) + (0.2 + 0.05*R(:,20));       % ER of the MOSA
+T6(:,4) = 1 + 9*R(:,21);                        % SM of the MOWFA
+T6(:,5) = T6(:,4) + (3 + 5*R(:,22));            % SM of the MOICA
+T6(:,6) = T6(:,5) - (2 + 3*R(:,23));            % SM of the MOSA
+T6(:,7) = 0.5 + 0.5*R(:,25);                    % MS of the MOWFA
+T6(:,8) = T6(:,7) - (0.2 + 0.1*R(:,26));        % MS of the MOICA
+T6(:,9) = T6(:,8) - (0.1 + 0.05*R(:,27));       % MS of the MOSA
+T6(:,1) = 0.4*R(:,29);                          % ER of the MOWFA (drawn last)
+
+% Table 7 (problems 31-45)
+T7(:,1) = 0.45*R(:,32);                         % ER of the MOWFA
+T7(:,2) = r2(T7(:,1)) + (0.3 + 0.05*R(:,39));   % ER of the MOICA
+T7(:,3) = r2(T7(:,2)) + (0.1 + 0.15*R(:,41));   % ER of the MOSA
+T7(:,4) = 2 + 7*R(:,44);                        % SM of the MOWFA
+T7(:,6) = T7(:,4) + (2 + 3*R(:,46));            % SM of the MOSA
+T7(:,5) = r2(T7(:,6)) + (1 + 2*R(:,48));        % SM of the MOICA
+T7(:,7) = 0.65 + 0.35*R(:,51);                  % MS of the MOWFA
+T7(:,8) = T7(:,7) - (0.2 + 0.15*R(:,52));       % MS of the MOICA
+T7(:,9) = r2(T7(:,8)) - (0.1 + 0.05*R(:,53));   % MS of the MOSA
+
+disp(r2([T5; T6; T7]))            % Tables 5-7, problems 1-45, the nine columns in the order above
 ```
 
 - **Ranges.** The MOWFA columns are uniform draws: ER on [0, 0.4) (Tables 5–6) or [0, 0.45)
